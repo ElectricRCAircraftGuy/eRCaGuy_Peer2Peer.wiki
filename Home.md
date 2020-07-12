@@ -31,7 +31,9 @@ To: Gab riel
 - Max devices: theoretically unlimited, but artificially software limited to 32
 - 2 lines: 
     - 1 CLOCK, run by the "coordinator"
+        - The CLOCK has no concept of `1` or `0`, rather, it only has a concept of "time duration". The time duration is literally what sets the signals for all things. Each sequence of various time durations means something different. 
     - 1 DATA, pulled HIGH through internal pullups on all connected devices, and driven LOW by whichever device is "talking", or sending data on the bus. NEVER EVER actively drive HIGH on the DATA bus or else you could have a direct short from HIGH on one device to LOW on another if ever 2 devices try to talk on the DATA bus at once.
+        - The DATA line DOES have a concept of `1`s and `0`s. A `1` is "asserted", and is actively driven LOW. A `0` is "de-asserted", and is PASSIVELY pulled HIGH via internal pullup resistors in each device connected to the bus. 
 
 **Mutex time slice take the bus opportunity:**
 
@@ -43,9 +45,9 @@ Whoever took the bus (by asserting the DATA line LOW during their allotted mutex
 **Sender telephones all desired receivers:**
 
 Sender who has the bus then needs someone to listen when they send the data.  
-The *sender* clocks 3ms + 1ms x 20. That's 2 bits per device. The sender fills the first bit to indicate if they are sending to that device, and the device acks on the 2nd bit to indicate they are listening. The sender repeatedly clocks out 3ms + 1ms x 20 again and again (like ringing someone on the telephone) until either timeout OR all receivers are acking to indicate they are ready to receive. (If timeout, send anyway so long as at least 1 listener is ready, noting and logging which device(s) didn't ack).
+The *sender* clocks 3ms + 1ms x 20. That's 2 bits per potential-receiving device (again, assuming 10 total devices on the line). The sender fills (drives DATA line LOW to indicate a `1`) the first bit to indicate if they are sending to that device, then releases it after 0.9ms, and the device acks (drives DATA line LOW to indicate a `1`) on the 2nd bit, releasing after 0.9ms to indicate they are listening. The sender repeatedly clocks out 3ms + 1ms x 20 again and again (like ringing someone on the telephone) until either timeout (set by user via timeout passed to the `write()` API) OR all desired receivers are acking and ready to indicate they are ready to receive. (If timeout, send anyway so long as at least 1 listener is ready, noting and logging which device(s) didn't ack and returning that as an error).
 
-Note that during this telephoning stage all devices NOT being called can leave their telephones and go do something else for a while. Ie: they don't need to sit there and listen to the bus anymore.
+Note that during this telephoning stage all devices NOT being called can leave their telephones and go do something else for a while. Ie: they don't need to sit there and listen to the bus anymore once they have heard a full "ring" cycle from the caller, denoted by 3ms + 1ms x 20 on the CLOCK, then starting back over again with 3ms.
 
 If sender times out with zero receivers available, it simply quits clocking. The coordinator will sense this idle clock for 4ms+ and see that as the indicator to take back the bus. The bus is now free and the coordinator owns the clock, to pump out mutex time slices at their leisure.
 
