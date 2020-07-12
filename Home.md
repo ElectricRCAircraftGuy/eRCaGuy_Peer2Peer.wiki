@@ -38,6 +38,8 @@ To: Gab riel
 2ms start bit + 1ms x 10 (assuming 10 devices-ie: 10 mutex time slices) for mutex time slices to take the bus if it's available  
 +1ms extra for all devices to read the bus only, to see if someone took it, as they may need to listen to receive the response if it's intended for them if someone has the bus. The coordinator listens on the 11th bit too. If someone took the bus, the coordinator releases the clock to idle. If no one took the bus, everyone can go back to what they were doing.
 
+Whoever took the bus (by asserting the DATA line LOW during their allotted mutex time slice), is now the "sender."
+
 **Sender telephones all desired receivers:**
 
 Sender who has the bus then needs someone to listen when they send the data.  
