@@ -31,7 +31,7 @@ To: Gab riel
 - Max devices: theoretically unlimited, but artificially software limited to 32
 - 2 lines: 
     - 1 CLOCK line (bus)
-        - time-sliced mutex clocking is run by the "coordinator"; no one can talk on the bus unless the they assert on the DATA line during their time-sliced mutex to indicate they are taking the bus
+        - time-sliced mutex clocking is run by the "coordinator"; no one can talk on the bus (except perhaps the coordinator, since it can take its mutex withOUT having to first clock out all the mutex bits, since it's, well, the coordinator) unless the they assert on the DATA line during their time-sliced mutex to indicate they are taking the bus
         - clocking during sending is done by the "sender"
         - since this means that multiple devices could conflict and try to clock at once, in the event of bad coding or errors, we need to protect all devices by NEVER ACTIVELY DRIVING LOW, just like we do on the DATA bus. Therefore, each and every device connected to the clock bus will turn on their internal pullup and only actively drive the clock bus LOW, NOT ever HIGH. Let it get pulled up to HIGH.
         - The CLOCK has no concept of `1` or `0`, rather, it only has a concept of "time duration". The time duration is literally what sets the signals for all things. Each sequence of various time durations means something different. 
