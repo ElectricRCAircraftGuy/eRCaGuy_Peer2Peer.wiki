@@ -90,4 +90,24 @@ To: Gab riel
 Also, I'd still like to design a circuit board with a bare Arduino, and do my practice project idea where I implement and test my new and proposed 2-wire multi-master communication protocol!
 
 ***************************
+---------- Forwarded message ---------  
+From: Gabriel Staples  
+Date: Fri, May 31, 2019 at 12:11 AM  
+Subject: Mutex project  
+To: Gab riel  
+
+
+Write a "tests" folder that runs tests.  
+Add a timeout to all my mutexes so that if a thread times out it will give up trying to take the lock for that iteration and log a "1" or "2" as an err code to stdout rather rather than just infinitely locking up. Log all stdout output to a file vía C++. Write an analysis tool (probably in C++ as well, for practice, but could be in Python) to open up the text output file and obtain data from it:  
+Number and percent of successful mutex takes  
+Number and percent of failed locks  
+Number and percent of lockups, etc.  
+
+Let your library accept different kinds of locking implementations and test, log, and plot each one of them.
+
+Use as standards:  
+My fake test and set as a poor base case.  
+A real mutex as the perfect base case.  
+My time slice based mutex as a comparison.  
+
 ***************************
