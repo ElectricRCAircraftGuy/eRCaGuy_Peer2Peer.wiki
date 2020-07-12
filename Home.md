@@ -67,7 +67,7 @@ Subject:
 To: Gabriel Staples   
 
 
-Readme:
+**Readme [for a new C/C++ library/GitHub Project I'd like to write to run on regular PCs]:**
 
 Most people believe that to implement a mutex you need either an atomic function to simultaneously disable all interrupts on all CPUs, or access to an atomic test_and_set() function. That's just not true. There's a third way: time-slicing to ensure atomic access and mutual exclusion. This library proves that. It's a time-sliced mutex implementation designed to work on literally *any* operating system or bare metal processor, from Arduino (ATmega328 microcontroller) to 64 bit 8 core Windows, Mac, or Windows machines. The only hardware support required is that each thread/CPU core must have access to a common, shared timestamp generator/clock, which virtually all architectures do.
 
