@@ -21,11 +21,42 @@ general-purpose software mutex - Google Search - https://www.google.com/search?q
 
 ***************************
 
+From: Gabriel Staples  
+Date: Sat, May 25, 2019 at 12:58 AM  
+Subject:  
+To: Gab riel  
 
+Max devices: theoretically unlimited, but artificially software limited to 32
 
+Mutex time slice take the bus opportunity:
 
+2ms + 1ms x 10 for mutex time slices to take the bus if it's available  
++ 1ms extra for all devices to read the bus only, to see if someone took it, as they may need to listen to receive the response if it's intended for them if someone has the bus. The coordinator listens on the 11th bit too. If someone took the bus, the coordinator releases the clock to idle. If no one took the bus, everyone can go back to what they were doing.
+
+Sender telephones all desired receivers:
+
+Sender who has the bus then needs someone to listen when they send the data.  
+The *sender* clocks 3ms + 1ms x 20. That's 2 bits per device. The sender fills the first bit to indicate if they are sending to that device, and the device acks on the 2nd bit to indicate they are listening. The sender repeatedly clocks out 3ms + 1ms x 20 again and again (like ringing someone on the telephone) until either timeout OR all receivers are acking to indicate they are ready to receive. (If timeout, send anyway so long as at least 1 listener is ready, noting and logging which device(s) didn't ack).
+
+Note that during this telephoning stage all devices NOT being called can leave their telephones and go do something else for a while. Ie: they don't need to sit there and listen to the bus anymore.
+
+If sender times out with zero receivers available, it simply quits clocking. The coordinator will sense this idle clock for 4ms+ and see that as the indicator to take back the bus. The bus is now free and the coordinator owns the clock, to pump out mutex time slices at their leisure.
+
+If the sender is ready to send, it sends like this:  
+Immediately after clocking the last 3ms + 1ms x 20 ringing session it just goes straight into sending, clocking out and sending bits until it's done. You might make every 9th bit a parity bit for error checking. Regardless, when done it just leaves the bus, and after 4ms of idle (HIGH) clock time the coordinator sees the bus is free and can pump out mutex time slice take bus opportunities again and again, beginning the cycle over again, letting the next device send as desired. 
+
+**The tx_rx routine:**
+
+Since all devices are masters and can send at-will, it's kind of like having a ton of uarts connecting everything together. You should print what has come in by checking p2p.available() or whatever. Store incoming messages as bytes in a circular ring buffer and a ring buffer of structs with pointers to bytes in that buffer, plus len values, plus a byte to store who sent the msg. Outgoing msgs will be stored the same way except the value of who to send the msgs TO will be a 32 bit array of bits simply stored in a uint32_t, since you can send to more than 1 device at once. 
+
+Periodically call the tx_rx routine, at least twice as fast as the shortest timeout value among the 10 devices, and ideally as often as possible.When you enter the routine, first, if there is data in your outgoing buffer, go wait for a clock time slice take mutex opportunity to take the bus and send. After you send, wait for another clock time slice opportunity to see if anyone else needs to send to you. If not, exit. If so, continue doing this until BOTH your outgoing buffer is empty AND reading on the bus on the 11th bit shows no one is sending, OR someone is sending but they are NOT sending to you.
+
+Done
 
 ***************************
+
+
+
 ***************************
 ***************************
 ***************************
