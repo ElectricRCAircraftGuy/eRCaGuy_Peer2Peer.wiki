@@ -116,6 +116,8 @@ June 2, 2019:
 
 https://github.com/angrave/SystemProgramming/wiki/Synchronization,-Part-1:-Mutex-Locks
 
+When testing and setting a mutex lock, ensure you are in the time sliced mutex window both *before* *and* after completing the test and set. If you are in it before but NOT after it is an error. Handle it accordingly: maybe give up the mutex? Maybe log an error? Not sure exactly, but you need to know about it!
+
 ***************************
 ***************************
 ***************************
