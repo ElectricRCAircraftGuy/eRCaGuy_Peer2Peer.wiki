@@ -11,7 +11,7 @@ To: Gab riel
 If you want to send but your RX line is already high, it means the other party wants to send, so go into RX mode first, before you send.
 If you read the line is LOW, set your own line high, then read theirs again. If it's gone high it means you stepped on each other,...?
 
-===========
+
 
 ***************************
 
@@ -50,6 +50,11 @@ Immediately after clocking the last 3ms + 1ms x 20 ringing session it just goes 
 Since all devices are masters and can send at-will, it's kind of like having a ton of uarts connecting everything together. You should print what has come in by checking p2p.available() or whatever. Store incoming messages as bytes in a circular ring buffer and a ring buffer of structs with pointers to bytes in that buffer, plus len values, plus a byte to store who sent the msg. Outgoing msgs will be stored the same way except the value of who to send the msgs TO will be a 32 bit array of bits simply stored in a uint32_t, since you can send to more than 1 device at once. 
 
 Periodically call the tx_rx routine, at least twice as fast as the shortest timeout value among the 10 devices, and ideally as often as possible.When you enter the routine, first, if there is data in your outgoing buffer, go wait for a clock time slice take mutex opportunity to take the bus and send. After you send, wait for another clock time slice opportunity to see if anyone else needs to send to you. If not, exit. If so, continue doing this until BOTH your outgoing buffer is empty AND reading on the bus on the 11th bit shows no one is sending, OR someone is sending but they are NOT sending to you.
+
+Note: if you enter the tx_rx routine with nothing to send, then all you need to know is if someone wants to send to you. This info can only be communicated when the bus is in ringing mode, so if it is not in ringing mode it is in use sending to other devices and you can return immediately. If it is ringing, however, you must participate.  
+
+Yes it's in ringing mode: you see a 3ms pulse on the clock line.  
+No it's not: you see a 21st 1ms pulse on the clock line (this just means you missed the ringing session yet someone started communicating anyway, as the ringing session consists of 3ms pulse + 1ms x 20.
 
 Done
 
