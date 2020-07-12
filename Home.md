@@ -111,3 +111,14 @@ A real mutex as the perfect base case.
 My time slice based mutex as a comparison.  
 
 ***************************
+
+June 2, 2019:
+
+https://github.com/angrave/SystemProgramming/wiki/Synchronization,-Part-1:-Mutex-Locks
+
+***************************
+***************************
+***************************
+***************************
+***************************
+***************************
