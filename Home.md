@@ -58,6 +58,14 @@ No it's not: you see a 21st 1ms pulse on the clock line (this just means you mis
 
 Done
 
+---------- Forwarded message ---------  
+From: Gabriel Staples  
+Date: Sun, Oct 27, 2019 at 12:24 PM  
+Subject: Re: CODING PROJECTS/PRACTICE TO DO *ASAP*! (2 recursion problems to solve!)  
+To: Gab riel  
+
+Also, I'd still like to design a circuit board with a bare Arduino, and do my practice project idea where I implement and test my new and proposed 2-wire multi-master communication protocol!
+
 ***************************
 
 ---------- Forwarded message ---------  
@@ -74,21 +82,21 @@ Most people believe that to implement a mutex you need either an atomic function
 Note that whether or not this technique exists or is documented elsewhere, as of the time I first conceptualized and designed it, I knew not. As far as I was (and am) concerned I came up with it. It is all original work of my own design and testing. Realistically, however, I recognize this has almost certainly been done before, probably even by many people and a variety of manufactured hardwares, softwares, or products.
 
 
+June 2, 2019:
+
+https://github.com/angrave/SystemProgramming/wiki/Synchronization,-Part-1:-Mutex-Locks
+
+C++ computer mutex problem:
+
+When testing and setting a mutex lock, ensure you are in the time sliced mutex window both *before* *and* after completing the test and set. If you are in it before but NOT after it is an error. Handle it accordingly: maybe give up the mutex? Maybe log an error? Not sure exactly, but you need to know about it!
+
+
 ***************************
 May 29, 2019: 
 
 How are mutexes implemented? - Stack Overflow - https://stackoverflow.com/questions/1485924/how-are-mutexes-implemented
 
 ***************************
-
----------- Forwarded message ---------  
-From: Gabriel Staples  
-Date: Sun, Oct 27, 2019 at 12:24 PM  
-Subject: Re: CODING PROJECTS/PRACTICE TO DO *ASAP*! (2 recursion problems to solve!)  
-To: Gab riel  
-
-Also, I'd still like to design a circuit board with a bare Arduino, and do my practice project idea where I implement and test my new and proposed 2-wire multi-master communication protocol!
-
 ***************************
 ---------- Forwarded message ---------  
 From: Gabriel Staples  
@@ -111,15 +119,6 @@ A real mutex as the perfect base case.
 My time slice based mutex as a comparison.  
 
 ***************************
-
-June 2, 2019:
-
-https://github.com/angrave/SystemProgramming/wiki/Synchronization,-Part-1:-Mutex-Locks
-
-C++ computer mutex problem:
-
-When testing and setting a mutex lock, ensure you are in the time sliced mutex window both *before* *and* after completing the test and set. If you are in it before but NOT after it is an error. Handle it accordingly: maybe give up the mutex? Maybe log an error? Not sure exactly, but you need to know about it!
-
 ***************************
 ***************************
 ***************************
