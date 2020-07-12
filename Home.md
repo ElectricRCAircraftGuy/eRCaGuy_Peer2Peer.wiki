@@ -28,6 +28,8 @@ To: Gab riel
 
 **General notes:**
 
+_NOTE: what I'm describing here sounds an awful lot like a CAN bus, no? Do some research on how CAN buses work and see what I can learn from them. Perhaps I will still need this Peer2Peer library afterall, however, as I want this to be able to work with ZERO interrupts, if desired, and I'm not sure if CAN could be done like that. In either case, do some research and learn how CAN buses work, because somehow they've had to solve all of these challenges as well, and they have only 2 lines (buses) connected too, and I *think* anyone can talk at any time, so it's worth looking into just to see an alternative approach if nothing else._
+
 - Max devices: theoretically unlimited, but artificially software limited to 32
 - 2 lines: 
     - 1 CLOCK line (bus)
