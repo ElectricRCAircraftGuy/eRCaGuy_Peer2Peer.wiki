@@ -75,9 +75,12 @@ Note that whether or not this technique exists or is documented elsewhere, as of
 
 
 ***************************
+May 29, 2019: 
+
+How are mutexes implemented? - Stack Overflow - https://stackoverflow.com/questions/1485924/how-are-mutexes-implemented
+
 ***************************
-***************************
-***************************
+
 ---------- Forwarded message ---------  
 From: Gabriel Staples  
 Date: Sun, Oct 27, 2019 at 12:24 PM  
@@ -86,3 +89,5 @@ To: Gab riel
 
 Also, I'd still like to design a circuit board with a bare Arduino, and do my practice project idea where I implement and test my new and proposed 2-wire multi-master communication protocol!
 
+***************************
+***************************
