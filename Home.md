@@ -26,6 +26,8 @@ Date: Sat, May 25, 2019 at 12:58 AM
 Subject:  
 To: Gab riel  
 
+**General notes:**
+
 - Max devices: theoretically unlimited, but artificially software limited to 32
 - 2 lines: 1 CLOCK, run by the "coordinator", 1 DATA, pulled HIGH through internal pullups on all connected devices, and driven LOW by whichever device is "talking", or sending data on the bus. NEVER EVER actively drive HIGH or else you could have a direct short from HIGH on one device to LOW on another if ever 2 devices try to talk on the DATA bus at once.
 
