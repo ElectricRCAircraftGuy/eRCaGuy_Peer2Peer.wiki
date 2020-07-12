@@ -30,11 +30,24 @@ To: Gab riel
 
 - Max devices: theoretically unlimited, but artificially software limited to 32
 - 2 lines: 
-    - 1 CLOCK line (bus), run by the "coordinator"
+    - 1 CLOCK line (bus)
+        - time-sliced mutex clocking is run by the "coordinator"; no one can talk on the bus unless the they assert on the DATA line during their time-sliced mutex to indicate they are taking the bus
+        - clocking during sending is done by the "sender"
+        - since this means that multiple devices could conflict and try to clock at once, in the event of bad coding or errors, we need to protect all devices by NEVER ACTIVELY DRIVING LOW, just like we do on the DATA bus. Therefore, each and every device connected to the clock bus will turn on their internal pullup and only actively drive the clock bus LOW, NOT ever HIGH. Let it get pulled up to HIGH.
         - The CLOCK has no concept of `1` or `0`, rather, it only has a concept of "time duration". The time duration is literally what sets the signals for all things. Each sequence of various time durations means something different. 
     - 1 DATA line (bus), pulled HIGH through internal pullups on all connected devices, and driven LOW by whichever device is "talking", or sending data on the bus. NEVER EVER actively drive HIGH on the DATA bus or else you could have a direct short from HIGH on one device to LOW on another if ever 2 devices try to talk on the DATA bus at once.
         - The DATA line DOES have a concept of `1`s and `0`s. A `1` is "asserted", and is actively driven LOW. A `0` is "de-asserted", and is PASSIVELY pulled HIGH via internal pullup resistors in each device connected to the bus. 
         - Assuming 32 devices, each with a 20k internal pullup connected, and 1 device driving the DATA bus LOW (to a `1`) then what is the current into the device driving the bus LOW? Ans: 20k/32 = 625 Ohms. I = V/R = 5V/625 Ohms = 8mA. This is ok. Just keep in mind that 64 devices would make 16mA, however, and eventually too many devices on the line would damage the one driving LOW, so in the library I should limit the devices to only have the first 16~32 or so use their internal pullup resistors, and any others on the bus should just connect with NO pullup resistors connected. 
+
+TODO:
+
+Make a table here showing what all the different time values mean / timing sequences are for each bus.  
+2ms on clock means ??  
+3ms means ??  
+4ms means ??  
+
+A 4ms value is actually 3.5ms to 4.5ms??? etc etc.  
+
 
 **Mutex time slice take the bus opportunity:**
 
