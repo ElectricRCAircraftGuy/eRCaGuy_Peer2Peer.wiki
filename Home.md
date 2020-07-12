@@ -28,12 +28,12 @@ To: Gab riel
 
 Max devices: theoretically unlimited, but artificially software limited to 32
 
-Mutex time slice take the bus opportunity:
+**Mutex time slice take the bus opportunity:**
 
 2ms + 1ms x 10 for mutex time slices to take the bus if it's available  
 + 1ms extra for all devices to read the bus only, to see if someone took it, as they may need to listen to receive the response if it's intended for them if someone has the bus. The coordinator listens on the 11th bit too. If someone took the bus, the coordinator releases the clock to idle. If no one took the bus, everyone can go back to what they were doing.
 
-Sender telephones all desired receivers:
+**Sender telephones all desired receivers:**
 
 Sender who has the bus then needs someone to listen when they send the data.  
 The *sender* clocks 3ms + 1ms x 20. That's 2 bits per device. The sender fills the first bit to indicate if they are sending to that device, and the device acks on the 2nd bit to indicate they are listening. The sender repeatedly clocks out 3ms + 1ms x 20 again and again (like ringing someone on the telephone) until either timeout OR all receivers are acking to indicate they are ready to receive. (If timeout, send anyway so long as at least 1 listener is ready, noting and logging which device(s) didn't ack).
@@ -51,7 +51,7 @@ Since all devices are masters and can send at-will, it's kind of like having a t
 
 Periodically call the tx_rx routine, at least twice as fast as the shortest timeout value among the 10 devices, and ideally as often as possible.When you enter the routine, first, if there is data in your outgoing buffer, go wait for a clock time slice take mutex opportunity to take the bus and send. After you send, wait for another clock time slice opportunity to see if anyone else needs to send to you. If not, exit. If so, continue doing this until BOTH your outgoing buffer is empty AND reading on the bus on the 11th bit shows no one is sending, OR someone is sending but they are NOT sending to you.
 
-Note: if you enter the tx_rx routine with nothing to send, then all you need to know is if someone wants to send to you. This info can only be communicated when the bus is in ringing mode, so if it is not in ringing mode it is in use sending to other devices and you can return immediately. If it is ringing, however, you must participate.  
+**Note:** if you enter the tx_rx routine with nothing to send, then all you need to know is if someone wants to send to you. This info can only be communicated when the bus is in ringing mode, so if it is not in ringing mode it is in use sending to other devices and you can return immediately. If it is ringing, however, you must participate.  
 
 Yes it's in ringing mode: you see a 3ms pulse on the clock line.  
 No it's not: you see a 21st 1ms pulse on the clock line (this just means you missed the ringing session yet someone started communicating anyway, as the ringing session consists of 3ms pulse + 1ms x 20.
